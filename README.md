@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 📚 Sistem Perpustakaan SMK Taruna Bhakti
 
-## Getting Started
+Website perpustakaan sekolah dengan fitur peminjaman buku untuk Admin, Petugas, dan Siswa.
 
-First, run the development server:
+## 🚀 Quick Start
 
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Setup Database
+1. Buat database MySQL bernama `eduread_tb`
+2. Import file `dbsql/db.sql`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### 3. Konfigurasi
+Edit `.env.local`:
+```env
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=eduread_tb
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Jalankan
+```bash
+npm run dev
+```
 
-## Learn More
+Akses: http://localhost:3000
 
-To learn more about Next.js, take a look at the following resources:
+## 👥 Akun Demo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | admin1 | admin123 |
+| Petugas | petugas1 | petugas123 |
+| Siswa | siswa1 | siswa123 |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ✨ Fitur
 
-## Deploy on Vercel
+### Admin & Petugas
+- ✅ CRUD Buku (Create, Read, Update, Delete)
+- ✅ CRUD Siswa
+- ✅ CRUD Kategori Buku
+- ✅ CRUD Kelas
+- ✅ Manajemen Peminjaman
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Siswa
+- ✅ Browse Buku
+- ✅ Pinjam Buku (Multiple Selection)
+- ✅ Riwayat Peminjaman
+- ✅ Status Peminjaman
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠️ Tech Stack
+- **Framework**: Next.js 15 (App Router)
+- **Database**: MySQL
+- **Authentication**: NextAuth.js
+- **Styling**: Tailwind CSS
+- **Database Driver**: mysql2
+
+## 📁 Struktur Database
+
+- `users` - Data pengguna (admin, petugas, siswa)
+- `siswa` - Data siswa
+- `kelas` - Data kelas
+- `buku` - Data buku
+- `kategori_buku` - Kategori buku
+- `peminjaman` - Data peminjaman
+- `detail_peminjaman` - Detail buku yang dipinjam
+- `pengembalian` - Data pengembalian
+- `riwayat_login` - Log aktivitas login
+
+## 📝 Lisensi
+MIT

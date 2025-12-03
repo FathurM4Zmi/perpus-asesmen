@@ -1,0 +1,76 @@
+========================================
+CARA MENGGUNAKAN SISTEM PERPUSTAKAAN
+SMK TARUNA BHAKTI
+========================================
+
+LANGKAH SETUP:
+--------------
+
+1. INSTALL DEPENDENCIES
+   npm install
+
+2. SETUP DATABASE MYSQL
+   - Buka phpMyAdmin (http://localhost/phpmyadmin)
+   - Buat database baru: eduread_tb
+   - Import file: dbsql/db.sql
+
+3. KONFIGURASI DATABASE
+   Edit file .env.local:
+   
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=eduread_tb
+
+4. JALANKAN APLIKASI
+   npm run dev
+   
+   Buka browser: http://localhost:3000
+
+========================================
+AKUN LOGIN:
+========================================
+
+ADMIN:
+Username: admin1
+Password: admin123
+
+PETUGAS:
+Username: petugas1
+Password: petugas123
+
+SISWA:
+Username: siswa1
+Password: siswa123
+
+========================================
+FITUR ADMIN/PETUGAS:
+========================================
+
+✓ Kelola Buku (Tambah, Edit, Hapus)
+✓ Kelola Siswa (Tambah, Edit, Hapus)
+✓ Kelola Kategori Buku
+✓ Kelola Kelas
+✓ Lihat Semua Peminjaman
+
+========================================
+FITUR SISWA:
+========================================
+
+✓ Lihat Daftar Buku
+✓ Pinjam Buku (bisa pilih banyak)
+✓ Lihat Riwayat Peminjaman
+✓ Cek Status Peminjaman
+
+========================================
+CATATAN PENTING:
+========================================
+
+- Pastikan MySQL sudah running
+- Port default MySQL: 3306
+- Port default aplikasi: 3000
+- Stok buku otomatis berkurang saat dipinjam
+- Masa peminjaman: 7 hari
+
+========================================

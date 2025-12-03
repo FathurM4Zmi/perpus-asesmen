@@ -1,0 +1,98 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   ⚡ QUICK UPDATE GUIDE                                       ║
+║   Perpustakaan SMK Taruna Bhakti v2.0                        ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+🎉 YANG BARU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Design Modern & Minimalis
+✅ Sistem Approval Peminjaman (Admin)
+✅ Search Bar untuk Buku
+✅ Keranjang Peminjaman
+✅ Quick Login Buttons
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ CARA UPDATE (3 LANGKAH):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  UPDATE DATABASE
+    
+    Buka phpMyAdmin → Pilih eduread_tb → Tab SQL
+    
+    Copy-paste query ini:
+    
+    ALTER TABLE peminjaman 
+    MODIFY COLUMN status 
+    ENUM('pending','approved','rejected','dipinjam','dikembalikan') 
+    DEFAULT 'pending';
+    
+    Klik "Go"
+
+2️⃣  RESTART SERVER
+    
+    Ctrl+C (stop server)
+    npm run dev
+
+3️⃣  TEST FITUR
+    
+    • Login siswa → Ajukan peminjaman
+    • Login admin → Approve/Reject
+    • Cek status berubah
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔐 FITUR APPROVAL:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SISWA:
+1. Pilih buku → Ajukan peminjaman
+2. Status: PENDING (menunggu admin)
+3. Cek status di riwayat
+
+ADMIN:
+1. Tab Peminjaman → Lihat pending
+2. Klik "✓ Setujui" atau "✗ Tolak"
+3. Jika tolak → Stok otomatis kembali
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 STATUS PEMINJAMAN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🟡 PENDING      → Menunggu admin
+🟢 APPROVED     → Disetujui
+🔴 REJECTED     → Ditolak
+🔵 DIPINJAM     → Sedang dipinjam
+⚪ DIKEMBALIKAN → Sudah kembali
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎨 DESIGN BARU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Gradient blue theme
+✓ Rounded corners
+✓ Card layouts
+✓ Emoji icons
+✓ Smooth animations
+✓ Loading spinners
+✓ Empty states
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOKUMENTASI:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FITUR_BARU.txt          → Panduan singkat
+UPDATE_FITUR_BARU.md    → Dokumentasi lengkap
+SUMMARY_UPDATE.md       → Summary update
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DONE! Selamat menggunakan! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

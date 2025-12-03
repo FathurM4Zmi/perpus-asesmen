@@ -1,0 +1,124 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║   🎉 FITUR BARU - PERPUSTAKAAN SMK TARUNA BHAKTI             ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+✨ YANG BARU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. 🎨 DESIGN MODERN & MINIMALIS
+   ✓ Tampilan lebih fresh dan modern
+   ✓ Gradient colors yang eye-catching
+   ✓ Card design dengan rounded corners
+   ✓ Icons emoji yang menarik
+   ✓ Smooth animations & transitions
+   ✓ Loading states yang informatif
+
+2. 🔐 SISTEM APPROVAL PEMINJAMAN
+   ✓ Peminjaman butuh persetujuan admin
+   ✓ Status: Pending → Approved/Rejected
+   ✓ Admin bisa setujui atau tolak
+   ✓ Stok otomatis kembali jika ditolak
+   ✓ Notifikasi status real-time
+
+3. 🔍 FITUR SEARCH
+   ✓ Cari buku berdasarkan judul
+   ✓ Cari buku berdasarkan penulis
+   ✓ Real-time search results
+
+4. 🛒 KERANJANG PEMINJAMAN
+   ✓ Lihat buku yang dipilih
+   ✓ Hapus dari keranjang
+   ✓ Ajukan semua sekaligus
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 CARA MENGGUNAKAN FITUR BARU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+UNTUK SISWA:
+------------
+1. Login ke dashboard siswa
+2. Cari buku yang ingin dipinjam (gunakan search bar)
+3. Klik "Pilih Buku" pada buku yang diinginkan
+4. Buku akan masuk ke keranjang
+5. Klik "Ajukan Peminjaman"
+6. Status akan menjadi "Menunggu" (pending)
+7. Tunggu admin approve
+8. Cek status di "Riwayat Peminjaman"
+
+UNTUK ADMIN:
+------------
+1. Login ke dashboard admin
+2. Klik tab "Peminjaman"
+3. Lihat daftar peminjaman dengan status "Menunggu"
+4. Klik "✓ Setujui" untuk approve
+   ATAU
+   Klik "✗ Tolak" untuk reject
+5. Jika ditolak, stok buku otomatis kembali
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔄 UPDATE DATABASE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PENTING! Jalankan query ini di MySQL:
+
+1. Buka phpMyAdmin
+2. Pilih database: eduread_tb
+3. Klik tab "SQL"
+4. Copy-paste query ini:
+
+   ALTER TABLE peminjaman 
+   MODIFY COLUMN status ENUM('pending','approved','rejected','dipinjam','dikembalikan') 
+   DEFAULT 'pending';
+
+5. Klik "Go"
+
+ATAU import file: dbsql/update_status.sql
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 STATUS PEMINJAMAN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🟡 PENDING      → Menunggu persetujuan admin
+🟢 APPROVED     → Disetujui, bisa diambil
+🔴 REJECTED     → Ditolak, stok dikembalikan
+🔵 DIPINJAM     → Sedang dipinjam
+⚪ DIKEMBALIKAN → Sudah dikembalikan
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 FITUR LOGIN BARU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quick Login Buttons:
+- Klik "👨‍💼 Admin" untuk login cepat sebagai admin
+- Klik "👔 Petugas" untuk login cepat sebagai petugas
+- Klik "👨‍🎓 Siswa" untuk login cepat sebagai siswa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TESTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Update database (jalankan query di atas)
+2. Restart server: npm run dev
+3. Login sebagai siswa → Ajukan peminjaman
+4. Login sebagai admin → Approve/Reject
+5. Cek status di dashboard siswa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOKUMENTASI LENGKAP:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Baca file: UPDATE_FITUR_BARU.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 Selamat menggunakan fitur baru! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
